@@ -6,7 +6,7 @@ This is the official repository for ClayBench. It hosts the project page and wil
 
 ## Links
 
-[🍎 Project Page](https://mrakas.github.io/claybench/) [📖 Paper](https://arxiv.org/abs/2611.40848) [🏆 Leaderboard](#-leaderboard) [📊 Data (coming soon)](#-release-todo)
+[🍎 Project Page](https://mrakas.github.io/claybench/) [📖 Paper](https://arxiv.org/abs/2611.40848) [🏆 Leaderboard](#-leaderboard) [📊 Data](https://huggingface.co/datasets/marcuskwan/ClayBench)
 
 <p align="center">
   <img src="img/fig1_teaser.jpg" alt="ClayBench overview" width="100%">
@@ -16,6 +16,7 @@ A coding agent builds an untextured 3D clay video from a video instruction (Text
 
 ## 🌟 News
 
+- **[2026-12]** The [benchmark data](https://huggingface.co/datasets/marcuskwan/ClayBench) is on Hugging Face.
 - **[2026-12]** The [paper](https://arxiv.org/abs/2611.40848) is on arXiv.
 - **[2026-11]** The [project page](https://mrakas.github.io/claybench/) is live.
 
@@ -50,7 +51,7 @@ Final-video scores (%) with Claude Opus 5.5 clays. L3 scores the case-specific c
 
 - ✅ [Project page](https://mrakas.github.io/claybench/)
 - ✅ [arXiv paper](https://arxiv.org/abs/2611.40848)
-- ☐ Benchmark data on Hugging Face: coming soon
+- ✅ [Benchmark data on Hugging Face](https://huggingface.co/datasets/marcuskwan/ClayBench)
 - ☐ Evaluation code: coming soon
 
 ## Citation
