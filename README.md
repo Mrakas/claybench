@@ -1,6 +1,6 @@
 # ClayBench: Evaluating Text-to-Clay-to-Video Generation
 
-[Project page](https://mrakas.github.io/claybench/) · Paper (coming soon) · Data (coming soon)
+[Project page](https://mrakas.github.io/claybench/) · [Paper](https://arxiv.org/abs/2611.40848) · Data (coming soon)
 
 A coding agent builds an untextured 3D clay video from a video instruction (Text-to-Clay), and a video generation model renders it into the final video (Clay-to-Video). ClayBench scores both videos with one three-level checklist, so each failure traces to its stage.
 
@@ -17,7 +17,7 @@ Code will be released here. This repository also hosts the project page.
   title   = {ClayBench: Evaluating Text-to-Clay-to-Video Generation},
   author  = {Kwan, Hohin and Kong, Xianghao and Yang, Songlin and Yang, Xuyi
              and Zhang, Zeyu and Zhang, Lvmin and Rao, Anyi},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2611.40848},
   year    = {2026}
 }
 ```

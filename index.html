@@ -265,8 +265,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <nav class="top" id="nav"><div class="wrap">
   <a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><defs><clipPath id="cbLogoClip"><rect x="2" y="2" width="28" height="28" rx="8"/></clipPath></defs><g clip-path="url(#cbLogoClip)"><rect x="2" y="2" width="28" height="28" fill="#c4673a"/><path d="M2 2h17L13 30H2z" fill="#d9d6cf"/><path d="M19 2L13 30" stroke="#fff" stroke-width="2"/><circle cx="9" cy="12" r="3.2" fill="#9a968e"/><path d="M4.5 24c1-4 3-5.5 4.5-5.5" stroke="#9a968e" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M19.5 11.5v9l7-4.5z" fill="#fff"/></g></svg>ClayBench</a>
-  <a class="l" href="#overview">Overview</a>
   <a class="l" href="#findings">Findings</a>
+  <a class="l" href="#overview">Overview</a>
   <a class="l" href="#method">Method</a>
   <a class="l" href="#results">Results</a>
   <a class="l" href="#leaderboard">Leaderboard</a>
@@ -317,20 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div></header>
 
-<section id="overview"><div class="wrap">
-  <div class="abs reveal">
-    <div class="side"><div class="kicker">Abstract</div><h2>Where does a<br><em>generated shot</em> go wrong?</h2></div>
-    <div>
-      <p>Video generation models synthesize photorealistic shots, yet their 4D geometry frequently deviates from complex instructions governing subject staging, occlusion order, camera motion, and event timing. A two-stage code-then-paint pipeline addresses this gap: a coding agent first constructs an untextured 3D layout (Text-to-Clay, T2C), which a video generation model then renders into pixels (Clay-to-Video, C2V). When this pipeline fails, however, existing benchmarks cannot trace whether the error arises in T2C or C2V. We introduce <b>ClayBench</b>, an end-to-end diagnostic benchmark that disentangles both stages by scoring the clay videos and the final videos against a unified three-level checklist (Universal, Categorical, and Instance). Derived from real shots across four video types, ClayBench controls complexity via <i>k</i> difficulty knobs and compares Coarse, Detailed, and Depth-Semantic clay representations. Benchmarking three coding agents and three video generation models yields three key insights. First, generative rendering is a major bottleneck: video generation models lose 29 to 45% of the checks satisfied in the clay, shrinking the T2C quality gaps across coding agents after rendering, with Dynamic checks lost mainly in C2V and Temporal checks failing mainly in T2C. Second, clay conditioning outperforms Image-to-Video (I2V) at every difficulty level <i>k</i>. Third, higher clay scores do not guarantee better final videos: video generation models repair many clay errors, Depth-Semantic clay reaches the highest Overall despite the lowest T2C score, and the best representation depends on the video generation model and video type.</p>
-    </div>
-  </div>
-  <figure class="fig-card reveal" style="margin-top:56px">
-    <img src="img/fig1_teaser.jpg" alt="Overview of ClayBench" loading="lazy">
-  </figure>
-  <figcaption class="narrow" style="text-align:center"><b>Overview.</b> A coding agent builds the clay (T2C). A video generation model renders it (C2V). One checklist scores both.</figcaption>
-</div></section>
-
-<section id="findings" class="alt"><div class="wrap">
+<section id="findings"><div class="wrap">
   <div class="kicker">Findings</div>
   <h2>What the checklist <em>reveals</em>.</h2>
 
@@ -376,6 +363,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <figure class="fig-card reveal" style="margin-top:22px"><img src="img/fig3_stats.jpg" alt="Dataset statistics" loading="lazy"></figure>
   <figcaption><b>Statistics.</b> Knob types, source genres, and instruction length.</figcaption>
+</div></section>
+
+<section id="overview" class="alt"><div class="wrap">
+  <div class="abs reveal">
+    <div class="side"><div class="kicker">Abstract</div><h2>Where does a<br><em>generated shot</em> go wrong?</h2></div>
+    <div>
+      <p>Video generation models synthesize photorealistic shots, yet their 4D geometry frequently deviates from complex instructions governing subject staging, occlusion order, camera motion, and event timing. A two-stage code-then-paint pipeline addresses this gap: a coding agent first constructs an untextured 3D layout (Text-to-Clay, T2C), which a video generation model then renders into pixels (Clay-to-Video, C2V). When this pipeline fails, however, existing benchmarks cannot trace whether the error arises in T2C or C2V. We introduce <b>ClayBench</b>, an end-to-end diagnostic benchmark that disentangles both stages by scoring the clay videos and the final videos against a unified three-level checklist (Universal, Categorical, and Instance). Derived from real shots across four video types, ClayBench controls complexity via <i>k</i> difficulty knobs and compares Coarse, Detailed, and Depth-Semantic clay representations. Benchmarking three coding agents and three video generation models yields three key insights. First, generative rendering is a major bottleneck: video generation models lose 29 to 45% of the checks satisfied in the clay, shrinking the T2C quality gaps across coding agents after rendering, with Dynamic checks lost mainly in C2V and Temporal checks failing mainly in T2C. Second, clay conditioning outperforms Image-to-Video (I2V) at every difficulty level <i>k</i>. Third, higher clay scores do not guarantee better final videos: video generation models repair many clay errors, Depth-Semantic clay reaches the highest Overall despite the lowest T2C score, and the best representation depends on the video generation model and video type.</p>
+    </div>
+  </div>
+  <figure class="fig-card reveal" style="margin-top:56px">
+    <img src="img/fig1_teaser.jpg" alt="Overview of ClayBench" loading="lazy">
+  </figure>
+  <figcaption class="narrow" style="text-align:center"><b>Overview.</b> A coding agent builds the clay (T2C). A video generation model renders it (C2V). One checklist scores both.</figcaption>
 </div></section>
 
 <section id="method"><div class="wrap">
@@ -446,7 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   title   = {ClayBench: Evaluating Text-to-Clay-to-Video Generation},
   author  = {Kwan, Hohin and Kong, Xianghao and Yang, Songlin and Yang, Xuyi
              and Zhang, Zeyu and Zhang, Lvmin and Rao, Anyi},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2611.40848},
   year    = {2026}
 }</pre></div>
 </div></section>
@@ -460,7 +460,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 (function(){
 /* ---------------- links (fill in when available) ---------------- */
-var LINKS={paper:"",code:"https://github.com/Mrakas/claybench",data:""};
+var LINKS={paper:"https://arxiv.org/abs/2611.40848",code:"https://github.com/Mrakas/claybench",data:""};
 [].forEach.call(document.querySelectorAll('[data-link]'),function(a){var u=LINKS[a.getAttribute('data-link')];if(u){a.href=u;a.target="_blank";a.rel="noopener";}else{a.classList.add('soon');a.removeAttribute('href');}});
 
 /* ---------------- theme + nav ---------------- */
